@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+langchain
+langchain-openai
+openai
+faiss-cpu
+faster-whisper
+pdfplumber
+sqlalchemy
+psycopg2-binary
+python-dotenv
+pytest
+pytest-cov
+httpx
