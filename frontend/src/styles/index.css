@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+/* ── Design tokens ─────────────────────────────────────────────────────── */
+:root {
+  /* Light mode */
+  --bg-base:       #f5f4f0;
+  --bg-surface:    #ffffff;
+  --bg-elevated:   #fafaf8;
+  --bg-overlay:    rgba(255,255,255,0.85);
+
+  --border:        #e4e2db;
+  --border-strong: #ccc9be;
+
+  --text-primary:  #18170f;
+  --text-secondary:#6b6859;
+  --text-muted:    #a09d90;
+  --text-inverse:  #ffffff;
+
+  --accent:        #c8522a;          /* warm terra-cotta */
+  --accent-dim:    #e8cfc4;
+  --accent-hover:  #a8401f;
+
+  --user-bubble:   #18170f;
+  --user-text:     #f5f4f0;
+  --ai-bubble:     #ffffff;
+  --ai-text:       #18170f;
+
+  --success:       #3d7a5a;
+  --error:         #c8522a;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:  0 12px 32px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06);
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  --sidebar-w:  280px;
+  --navbar-h:   56px;
+
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-base:       #111110;
+    --bg-surface:    #1a1917;
+    --bg-elevated:   #222120;
+    --bg-overlay:    rgba(26,25,23,0.9);
+
+    --border:        #2e2c28;
+    --border-strong: #3d3a34;
+
+    --text-primary:  #f0ede6;
+    --text-secondary:#a09d90;
+    --text-muted:    #6b6859;
+    --text-inverse:  #111110;
+
+    --accent:        #e06b40;
+    --accent-dim:    #2e1f17;
+    --accent-hover:  #f07d52;
+
+    --user-bubble:   #f0ede6;
+    --user-text:     #111110;
+    --ai-bubble:     #222120;
+    --ai-text:       #f0ede6;
+
+    --shadow-sm:  0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md:  0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg:  0 12px 32px rgba(0,0,0,0.5);
+  }
+}
+
+/* ── Reset & base ──────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 15px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Typography ────────────────────────────────────────────────────────── */
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; }
+
+code, pre { font-family: var(--font-mono); }
+
+/* ── Utility ───────────────────────────────────────────────────────────── */
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* ── Animations ────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%           { transform: scale(1);   opacity: 1; }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.fade-in  { animation: fadeIn 280ms ease both; }
+.slide-in { animation: slideInLeft 280ms ease both; }

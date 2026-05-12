@@ -1,15 +1,12 @@
-import UploadBox from "../components/UploadBox";
+import Sidebar from "../components/Sidebar";
 import ChatBox from "../components/ChatBox";
+import styles from "./Home.module.css";
 
-function Home() {
+export default function Home() {
   return (
-    <div>
-      <h1>AI Document Q&A</h1>
-
-      <UploadBox />
+    <div className={styles.layout}>
+      <Sidebar />
       <ChatBox />
     </div>
   );
 }
-
-export default Home;

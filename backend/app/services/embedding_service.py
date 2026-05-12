@@ -1,5 +1,9 @@
-from langchain_openai import OpenAIEmbeddings
-from app.config import OPENAI_API_KEY
+from sentence_transformers import SentenceTransformer
 
+model = SentenceTransformer(
+    "all-MiniLM-L6-v2"
+)
 
-embeddings = None
+def create_embedding(text: str):
+
+    return model.encode(text)

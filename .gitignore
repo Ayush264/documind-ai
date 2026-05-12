@@ -6,3 +6,5 @@ dist/
 build/
 *.pyc
 backend/.env
+backend/venv
+node_modules
